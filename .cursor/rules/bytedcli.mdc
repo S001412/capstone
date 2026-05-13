@@ -1,0 +1,9 @@
+---
+description: 使用 bytedcli 处理字节内部研发平台相关任务
+alwaysApply: false
+---
+
+- 当任务涉及字节内部研发平台、Codebase、TCE、TCC、日志、APM、飞书、Meego 等时，优先考虑 bytedcli MCP 工具。
+- 如果工具调用失败且像认证问题，先提醒用户在本机执行 `npx -y @bytedance-dev/bytedcli@latest auth login`。
+- 如果工具调用失败且像网络或 registry 问题，先提醒用户确认本机 VPN/内网代理可用，并检查 MCP 配置中的 `NPM_CONFIG_REGISTRY=http://bnpm.byted.org`。
+- bytedcli MCP 由本机 Cursor 启动，Cloud Agent 环境不一定能访问字节内网；需要以内网可达的本机 Cursor 作为执行环境。
